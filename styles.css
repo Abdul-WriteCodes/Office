@@ -1936,3 +1936,5 @@ body{line-height:1.6}h1,h2,h3{letter-spacing:-.01em}
 .division-image.construction-image{background:url("assets/hero-prints.webp") 55% 35%/cover}
 .division-image.agriculture-image{background:url("assets/hero-design.webp") 50% 45%/cover}
 .division-image.technologies-image{background:url("assets/hero-web.webp") 40% 55%/cover}
+
+.service-cards article img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
