@@ -1,4 +1,4 @@
-name: Add contact details
+name: Add design and web photos
 
 on:
   workflow_dispatch:
@@ -7,38 +7,45 @@ permissions:
   contents: write
 
 jobs:
-  contact:
+  photos:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Write src/pages/design.html
+        run: |
+          cat > src/pages/design.html <<'OCP_EOF'
+          ---
+          title: Graphic design | Office Crafts and Prints
+          description: Artwork prepared for both print and screen.
+          nav: services
+          ---
+          <section class="subhero"><h1>A clear look, used consistently.</h1><p>Artwork prepared for both print and screen.</p></section><section class="subsection"><div class="section-kicker">Graphic design</div><div class="service-cards two-col"><article><img src="{{root}}assets/design-brand.webp" alt="A hand arranging logo and colour cards on a brand board" width="1152" height="864" loading="lazy"><h3>Brand identity</h3><p>Logos, colours and type.</p></article><article><img src="{{root}}assets/design-publicity.webp" alt="A designer pinning poster concepts to a wall" width="1152" height="864" loading="lazy"><h3>Publicity artwork</h3><p>Campaign, event and product designs.</p></article><article><img src="{{root}}assets/design-social.webp" alt="Social media layouts on a tablet and phone" width="1152" height="864" loading="lazy"><h3>Social media</h3><p>Post and cover graphics.</p></article><article><img src="{{root}}assets/design-documents.webp" alt="A company profile booklet beside a presentation on a laptop" width="1152" height="864" loading="lazy"><h3>Business documents</h3><p>Company profiles and presentations.</p></article></div></section><section class="approach section-pad" id="approach"><div class="section-kicker">How we work</div><div class="approach-layout"><h2>From brief<br/>to finished job.</h2><div class="approach-copy"><div class="approach-step"><span>01</span><div><strong>Share the brief</strong><p>Tell us the job, quantity and deadline.</p></div></div><div class="approach-step"><span>02</span><div><strong>Approve the proof</strong><p>Review the quote and design before production.</p></div></div><div class="approach-step"><span>03</span><div><strong>Receive the work</strong><p>Collect, take delivery or go live.</p></div></div></div></div></section><section class="contact" id="contact"><div class="contact-inner"><div><h2>Have a job in mind?</h2><p class="contact-copy">Tell us what you need, the quantity and your deadline.</p></div><div class="contact-panel"><h3>Request a quote</h3>{{contact_panel}}</div></div></section>
+          OCP_EOF
+
+      - name: Write src/pages/web.html
+        run: |
+          cat > src/pages/web.html <<'OCP_EOF'
+          ---
+          title: Web services | Office Crafts and Prints
+          description: Websites and the setup that keeps them running.
+          nav: services
+          ---
+          <section class="subhero"><h1>A place online where customers find you.</h1><p>Websites and the setup that keeps them running.</p></section><section class="subsection"><div class="section-kicker">Web services</div><div class="service-cards two-col"><article><img src="{{root}}assets/web-websites.webp" alt="One website shown on a monitor, laptop and phone" width="1152" height="864" loading="lazy"><h3>Websites</h3><p>Business, school and portfolio sites.</p></article><article><img src="{{root}}assets/web-stores.webp" alt="A shop owner checking products on a laptop beside parcels" width="1152" height="864" loading="lazy"><h3>Online stores</h3><p>Product listings and order enquiries.</p></article><article><img src="{{root}}assets/web-domain.webp" alt="A client reviewing a website with a team member" width="1152" height="864" loading="lazy"><h3>Domain and email</h3><p>Domain, hosting and business email.</p></article><article><img src="{{root}}assets/web-maintenance.webp" alt="A technician working across two monitors" width="1152" height="864" loading="lazy"><h3>Maintenance</h3><p>Updates, fixes and content changes.</p></article></div></section><section class="approach section-pad" id="approach"><div class="section-kicker">How we work</div><div class="approach-layout"><h2>From brief<br/>to finished job.</h2><div class="approach-copy"><div class="approach-step"><span>01</span><div><strong>Share the brief</strong><p>Tell us the job, quantity and deadline.</p></div></div><div class="approach-step"><span>02</span><div><strong>Approve the proof</strong><p>Review the quote and design before production.</p></div></div><div class="approach-step"><span>03</span><div><strong>Receive the work</strong><p>Collect, take delivery or go live.</p></div></div></div></div></section><section class="contact" id="contact"><div class="contact-inner"><div><h2>Have a job in mind?</h2><p class="contact-copy">Tell us what you need, the quantity and your deadline.</p></div><div class="contact-panel"><h3>Request a quote</h3>{{contact_panel}}</div></div></section>
+          OCP_EOF
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Update contact details
-        run: |
-          node <<'OCP_EOF'
-          const fs = require("node:fs");
-          const cfg = JSON.parse(fs.readFileSync("site.config.json", "utf8"));
-          cfg.contact = {
-            ...cfg.contact,
-            email: "semmywright27@gmail.com",
-            address: "Suite 1A, Southeast Pavilion, Tafawa Balewa Square, Onikan, Lagos State, Nigeria",
-            whatsapp: [
-              { label: "Line 1", number: "+2349138462646" },
-              { label: "Line 2", number: "+2348053176583" }
-            ]
-          };
-          fs.writeFileSync("site.config.json", JSON.stringify(cfg, null, 2) + "\n");
-          OCP_EOF
-
       - name: Build and commit
         run: |
+          # Stand-in photo until a real web-domain.webp is uploaded
+          [ -f assets/web-domain.webp ] || cp assets/hero-web.webp assets/web-domain.webp
           node build.mjs
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --quiet && { echo "Nothing to update."; exit 0; }
-          git commit -m "Add contact details"
+          git commit -m "Add design and web service photos"
           git push
