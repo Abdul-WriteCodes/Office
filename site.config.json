@@ -1,0 +1,13 @@
+{
+  "name": "Office Crafts and Prints",
+  "siteUrl": "",
+  "cleanUrls": false,
+  "formEndpoint": "",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "address": "",
+    "whatsapp": []
+  },
+  "social": {}
+}
