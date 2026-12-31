@@ -1928,3 +1928,11 @@ body{line-height:1.6}h1,h2,h3{letter-spacing:-.01em}
 .hero-bg-agriculture{--panel-image:linear-gradient(#e5197e,#7d0d48)}
 .hero-bg-technologies{--panel-image:linear-gradient(#e0b400,#6e5600)}
 .division-image.construction-image{background:#00a9e0}.division-image.agriculture-image{background:#e5197e}.division-image.technologies-image{background:#ffd500}
+
+/* Service photos: hero panels and service cards */
+.hero-bg-construction{--panel-image:url("assets/hero-prints.webp");--panel-pos:55% 40%}
+.hero-bg-agriculture{--panel-image:url("assets/hero-design.webp");--panel-pos:55% 45%}
+.hero-bg-technologies{--panel-image:url("assets/hero-web.webp");--panel-pos:40% 55%}
+.division-image.construction-image{background:url("assets/hero-prints.webp") 55% 35%/cover}
+.division-image.agriculture-image{background:url("assets/hero-design.webp") 50% 45%/cover}
+.division-image.technologies-image{background:url("assets/hero-web.webp") 40% 55%/cover}
