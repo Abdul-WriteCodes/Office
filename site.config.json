@@ -4,10 +4,19 @@
   "cleanUrls": false,
   "formEndpoint": "",
   "contact": {
-    "email": "",
+    "email": "semmywright27@gmail.com",
     "phone": "",
-    "address": "",
-    "whatsapp": []
+    "address": "Suite 1A, Southeast Pavilion, Tafawa Balewa Square, Onikan, Lagos State, Nigeria",
+    "whatsapp": [
+      {
+        "label": "Line 1",
+        "number": "+2349138462646"
+      },
+      {
+        "label": "Line 2",
+        "number": "+2348053176583"
+      }
+    ]
   },
   "social": {}
 }
