@@ -1938,3 +1938,15 @@ body{line-height:1.6}h1,h2,h3{letter-spacing:-.01em}
 .division-image.technologies-image{background:url("assets/hero-web.webp") 40% 55%/cover}
 
 .service-cards article img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+/* Floating WhatsApp button */
+.wa-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:10px;font-size:14px}
+.wa-float summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;background:#0b7a53;color:#fff;font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa-float summary::-webkit-details-marker{display:none}
+.wa-float div{background:#fff;color:#152047;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);overflow:hidden;min-width:230px}
+.wa-float a{display:block;padding:13px 18px}
+.wa-float a+a{border-top:1px solid #e3e6ee}
+.wa-float a:hover{background:#eef7f3}
+.wa-float strong{display:block}
+.footer{padding-bottom:90px}
+@media print{.wa-float{display:none}}

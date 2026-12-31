@@ -256,6 +256,16 @@ function productVars(root) {
   };
 }
 
+// ---- floating WhatsApp button -----------------------------------------
+const waText = encodeURIComponent("Hello Office Crafts and Prints, I would like to make an enquiry.");
+const whatsappFloat = whatsappLines.length
+  ? '<details class="wa-float"><summary>' +
+    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.2 1 4.2 2.7 5.700L4 21l4.3-1.7c1.1.4 2.4.7 3.7.7 5.5 0 10-3.8 10-8.500S17.500 3 12 3z"/></svg>' +
+    'Chat on WhatsApp</summary><div>' +
+    whatsappLines.map((l) => '<a href="https://wa.me/' + l.number.replace(/\D/g, "") + '?text=' + waText + '" target="_blank" rel="noopener noreferrer"><strong>' + esc(l.label || "WhatsApp") + '</strong>' + esc(l.number) + '</a>').join("") +
+    '</div></details>'
+  : "";
+
 // ---- pages -----------------------------------------------------------
 const pagesDir = "src/pages";
 const sitemap = [];
@@ -273,6 +283,7 @@ for (const file of walk(pagesDir)) {
     contact_panel: contactPanel,
     registration: contact.registration ? ` ${esc(contact.registration)}` : "",
     footer_info: footerInfo,
+    whatsapp_float: whatsappFloat,
     ...projectVars(root),
     ...productVars(root),
     current_home: meta.nav === "home" ? ' aria-current="page"' : "",
